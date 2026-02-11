@@ -1,0 +1,59 @@
+[
+    {
+        "id": "moto-moto-wan",
+        "workflowId": "wan-lipsync",
+        "name": "🦛 Moto Moto Swagger",
+        "description": "Viral TikTok preset - confident approach with cinematic dolly-in.",
+        "tags": [
+            "viral",
+            "tiktok",
+            "moto-moto",
+            "confident",
+            "dramatic"
+        ],
+        "thumbnail": "/presets/viral/moto-moto-wan.jpg",
+        "audio_filename": "moto-moto.mp3",
+        "params": {
+            "width": 512,
+            "height": 512,
+            "aspect_ratio": "9:16",
+            "direction": "Vertical",
+            "crop_method": "Crop",
+            "seed": 42,
+            "steps": 6,
+            "cfg": 1.5,
+            "denoise": 1.0,
+            "shift": 11.0,
+            "start_step": 0,
+            "end_step": -1,
+            "audio_start": 0,
+            "audio_end": 5
+        }
+    },
+    {
+        "id": "quick-gen-wan",
+        "workflowId": "wan-lipsync",
+        "name": "⚡ Quick Test - Viral Ready",
+        "description": "Fast generation for testing ideas quickly.",
+        "tags": [
+            "quick",
+            "viral",
+            "testing"
+        ],
+        "thumbnail": "/presets/viral/quick-gen-wan.jpg",
+        "params": {
+            "width": 480,
+            "height": 480,
+            "aspect_ratio": "1:1",
+            "direction": "Square",
+            "crop_method": "Crop",
+            "seed": -1,
+            "steps": 4,
+            "cfg": 1.2,
+            "denoise": 0.8,
+            "shift": 8.0,
+            "audio_start": 0,
+            "audio_end": 3
+        }
+    }
+]

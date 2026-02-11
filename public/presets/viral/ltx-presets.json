@@ -1,0 +1,85 @@
+[
+    {
+        "id": "moto-moto-ltx",
+        "workflowId": "ltx-lipsync",
+        "name": "🦛 Moto Moto Swagger",
+        "description": "Viral TikTok preset - smooth camera dolly with dramatic lighting. Optimized for confident character closeups.",
+        "tags": [
+            "viral",
+            "tiktok",
+            "moto-moto",
+            "camera-control"
+        ],
+        "thumbnail": "/presets/viral/moto-moto-ltx.jpg",
+        "audio_filename": "moto-moto.mp3",
+        "params": {
+            "width": 512,
+            "height": 896,
+            "resize_mode": "crop",
+            "seed": 42,
+            "steps": 20,
+            "cfg": 3.0,
+            "denoise": 1.0,
+            "audio_start": 0.0,
+            "audio_duration": 5.0,
+            "camera_lora": "dolly-in",
+            "camera_strength": 0.9,
+            "prompt": "Cinematic closeup, confident swagger, dramatic lighting, smooth camera dolly in, professional cinematography, viral content quality",
+            "prompt_template": "cinematic"
+        }
+    },
+    {
+        "id": "cinematic-intro-ltx",
+        "workflowId": "ltx-lipsync",
+        "name": "🎬 Cinematic Intro - High Quality",
+        "description": "High quality cinematic intro with dolly out reveal.",
+        "tags": [
+            "cinematic",
+            "intro",
+            "reveal",
+            "high-quality"
+        ],
+        "thumbnail": "/presets/viral/cinematic-intro-ltx.jpg",
+        "params": {
+            "width": 720,
+            "height": 1280,
+            "resize_mode": "crop",
+            "seed": -1,
+            "steps": 25,
+            "cfg": 3.5,
+            "denoise": 1.0,
+            "audio_start": 0.0,
+            "audio_duration": 5.0,
+            "camera_lora": "dolly-out",
+            "camera_strength": 1.0,
+            "prompt": "Cinematic wide shot reveal, slow dolly out, detailed background, establishing shot, dramatic lighting",
+            "prompt_template": "cinematic"
+        }
+    },
+    {
+        "id": "quick-gen-ltx",
+        "workflowId": "ltx-lipsync",
+        "name": "⚡ Quick Test",
+        "description": "Lower quality for fast testing iterations.",
+        "tags": [
+            "quick",
+            "testing"
+        ],
+        "thumbnail": "/presets/viral/quick-gen-ltx.jpg",
+        "params": {
+            "width": 480,
+            "height": 480,
+            "resize_mode": "crop",
+            "seed": -1,
+            "steps": 12,
+            "cfg": 2.5,
+            "denoise": 0.8,
+            "audio_start": 0.0,
+            "audio_duration": 3.0,
+            "camera_lora": "none",
+            "camera_strength": 0.0,
+            "prompt": "Test render, low details",
+            "prompt_template": "custom"
+        }
+    }
+]

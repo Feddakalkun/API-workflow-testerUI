@@ -1,0 +1,6 @@
+{
+    "workflows": [
+        "wan-lipsync",
+        "ltx-lipsync"
+    ]
+}

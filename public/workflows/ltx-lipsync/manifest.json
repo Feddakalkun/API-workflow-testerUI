@@ -1,0 +1,277 @@
+{
+    "id": "ltx-lipsync",
+    "name": "LTX-2 LipSync",
+    "description": "Fast lip-sync video generation using LTX-Video 2 with audio-driven animation.",
+    "version": "1.1.0",
+    "category": "video",
+    "author": "feddakalkun.com",
+    "inputs": {
+        "image": {
+            "required": true,
+            "label": "Face / Character Image",
+            "accept": "image/*",
+            "nodeId": "392",
+            "field": "image"
+        },
+        "audio": {
+            "required": true,
+            "label": "Audio / Speech",
+            "accept": "audio/*",
+            "nodeId": "404",
+            "field": "audio"
+        }
+    },
+    "parameters": [
+        {
+            "id": "width",
+            "label": "Width",
+            "group": "resolution",
+            "type": "int",
+            "default": 720,
+            "step": 8,
+            "nodeId": "395",
+            "field": "width"
+        },
+        {
+            "id": "height",
+            "label": "Height",
+            "group": "resolution",
+            "type": "int",
+            "default": 720,
+            "step": 8,
+            "nodeId": "395",
+            "field": "height"
+        },
+        {
+            "id": "resize_mode",
+            "label": "Resize Mode",
+            "group": "resolution",
+            "type": "select",
+            "options": [
+                "crop",
+                "letterbox"
+            ],
+            "default": "crop",
+            "nodeId": "415",
+            "field": "keep_proportion"
+        },
+        {
+            "id": "seed",
+            "label": "Seed",
+            "group": "sampler",
+            "type": "seed",
+            "default": -1,
+            "nodeId": "405",
+            "field": "noise_seed"
+        },
+        {
+            "id": "steps",
+            "label": "Steps",
+            "group": "sampler",
+            "type": "int",
+            "default": 14,
+            "min": 1,
+            "max": 50,
+            "nodeId": "425",
+            "field": "steps"
+        },
+        {
+            "id": "cfg",
+            "label": "CFG",
+            "group": "sampler",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.1,
+            "max": 10,
+            "step": 0.1,
+            "nodeId": "426",
+            "field": "cfg"
+        },
+        {
+            "id": "denoise",
+            "label": "Denoise",
+            "group": "sampler",
+            "type": "float",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.05,
+            "nodeId": "425",
+            "field": "denoise"
+        },
+        {
+            "id": "audio_start",
+            "label": "Audio Start (s)",
+            "group": "audio",
+            "type": "float",
+            "default": 0,
+            "nodeId": "393",
+            "field": "value"
+        },
+        {
+            "id": "audio_duration",
+            "label": "Audio Duration (s)",
+            "group": "audio",
+            "type": "float",
+            "default": 5,
+            "nodeId": "394",
+            "field": "value"
+        },
+        {
+            "id": "camera_lora",
+            "label": "Camera Movement",
+            "group": "camera",
+            "type": "lora_select",
+            "default": "none",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "None (no camera LoRA)"
+                },
+                {
+                    "value": "static",
+                    "label": "Static",
+                    "file": "ltx-2-19b-lora-camera-control-static.safetensors",
+                    "prompt": "static camera shot, stable footage"
+                },
+                {
+                    "value": "dolly-in",
+                    "label": "Dolly In",
+                    "file": "ltx-2-19b-lora-camera-control-dolly-in.safetensors",
+                    "prompt": "smooth camera dolly in movement"
+                },
+                {
+                    "value": "dolly-out",
+                    "label": "Dolly Out",
+                    "file": "ltx-2-19b-lora-camera-control-dolly-out.safetensors",
+                    "prompt": "smooth camera dolly out movement, reveal"
+                },
+                {
+                    "value": "dolly-left",
+                    "label": "Dolly Left",
+                    "file": "ltx-2-19b-lora-camera-control-dolly-left.safetensors",
+                    "prompt": "horizontal camera truck left movement"
+                },
+                {
+                    "value": "dolly-right",
+                    "label": "Dolly Right",
+                    "file": "ltx-2-19b-lora-camera-control-dolly-right.safetensors",
+                    "prompt": "horizontal camera truck right movement"
+                },
+                {
+                    "value": "jib-up",
+                    "label": "Jib Up (crane)",
+                    "file": "ltx-2-19b-lora-camera-control-jib-up.safetensors",
+                    "prompt": "dramatic jib up camera crane shot"
+                },
+                {
+                    "value": "jib-down",
+                    "label": "Jib Down (crane)",
+                    "file": "ltx-2-19b-lora-camera-control-jib-down.safetensors",
+                    "prompt": "dramatic jib down camera crane shot"
+                }
+            ],
+            "nodeId": "463",
+            "field": "lora_3",
+            "hint": "Controls camera motion for the entire clip"
+        },
+        {
+            "id": "camera_strength",
+            "label": "Camera Strength",
+            "group": "camera",
+            "type": "float",
+            "default": 0.8,
+            "min": 0.0,
+            "max": 1.5,
+            "step": 0.05,
+            "nodeId": "463",
+            "field": "lora_3.strength"
+        },
+        {
+            "id": "camera_timeline",
+            "label": "Camera Timeline (Beta)",
+            "group": "camera",
+            "type": "timeline",
+            "default": [],
+            "nodeId": "virtual",
+            "field": "timeline"
+        },
+        {
+            "id": "detailer_strength",
+            "label": "Detailer Strength",
+            "group": "camera",
+            "type": "float",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.5,
+            "step": 0.05,
+            "nodeId": "463",
+            "field": "lora_2.strength",
+            "hint": "IC-LoRA detail enhancement"
+        },
+        {
+            "id": "prompt",
+            "label": "Prompt",
+            "group": "prompt",
+            "type": "text",
+            "multiline": true,
+            "default": "S looks directly at the camera with a loving smile, and lip-syncing with emotion",
+            "nodeId": "402",
+            "field": "prompt"
+        },
+        {
+            "id": "prompt_template",
+            "label": "Prompt Template",
+            "group": "prompt",
+            "type": "prompt_template",
+            "default": "custom",
+            "options": [
+                {
+                    "value": "custom",
+                    "label": "Custom (write your own)"
+                },
+                {
+                    "value": "conversation",
+                    "label": "Conversation Shot",
+                    "prompt": "S looks directly at the camera with a loving smile, and lip-syncing with emotion"
+                },
+                {
+                    "value": "cinematic",
+                    "label": "Cinematic Interview",
+                    "prompt": "S speaking directly into camera, cinematic shallow depth of field, warm studio lighting, natural expression, candid documentary style"
+                },
+                {
+                    "value": "music-video",
+                    "label": "Music Video",
+                    "prompt": "S singing into camera with passion, dramatic stage lighting, volumetric beams, concert atmosphere, expressive performance, music video aesthetic"
+                },
+                {
+                    "value": "dramatic",
+                    "label": "Dramatic Monologue",
+                    "prompt": "S delivering an emotional monologue to camera, soft rim lighting, intimate close-up, shallow DOF, cinematic color grading"
+                },
+                {
+                    "value": "vlog",
+                    "label": "Vlog / Social Media",
+                    "prompt": "S talking energetically to camera, bright natural daylight, casual setting, friendly expression, social media vlog style"
+                },
+                {
+                    "value": "news-anchor",
+                    "label": "News Anchor",
+                    "prompt": "S speaking clearly to camera, professional studio backdrop, even broadcast lighting, composed posture, news presenter style"
+                },
+                {
+                    "value": "asmr",
+                    "label": "ASMR / Whisper",
+                    "prompt": "S whispering softly to camera, extreme close-up, warm ambient lighting, intimate quiet mood, gentle expression, ASMR style"
+                }
+            ]
+        }
+    ],
+    "output": {
+        "type": "video",
+        "nodeId": "396",
+        "field": "gifs",
+        "index": 0
+    }
+}
